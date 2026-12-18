@@ -18,14 +18,12 @@ public class NearestDriverStrategy implements DriverSelectionStrategy {
 
         for (Driver driver : drivers) {
 
-            if (driver != null && driver.isAvailable()) {
+            if (driver != null && driver.isAvailable()
+                    && (nearestDriver == null
+                    || driver.getDistanceToRestaurantKm()
+                    < nearestDriver.getDistanceToRestaurantKm())) {
 
-                if (nearestDriver == null ||
-                        driver.getDistanceToRestaurantKm()
-                        < nearestDriver.getDistanceToRestaurantKm()) {
-
-                    nearestDriver = driver;
-                }
+                nearestDriver = driver;
             }
         }
 
