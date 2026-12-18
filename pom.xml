@@ -12,6 +12,12 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>8</maven.compiler.release>
         <argLine/>
+
+        <!-- SonarCloud -->
+        <sonar.organization>YOUR-ORG-KEY</sonar.organization>
+        <sonar.projectKey>YOUR-ORG-KEY_smart-food-delivery-management-system</sonar.projectKey>
+        <sonar.host.url>https://sonarcloud.io</sonar.host.url>
+        <sonar.coverage.exclusions>**/presentation/**</sonar.coverage.exclusions>
     </properties>
 
     <dependencies>
