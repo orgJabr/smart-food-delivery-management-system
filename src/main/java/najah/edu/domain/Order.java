@@ -26,6 +26,9 @@ import najah.edu.strategy.DistanceBasedDeliveryCostStrategy;
  */
 public class Order {
 
+    /** Status of an order that has been placed but not yet confirmed. */
+    private static final String STATUS_PENDING = "PENDING";
+
     /** The restaurant from which the customer places the order. */
     private Restaurant restaurant;
 
@@ -431,7 +434,7 @@ public void setPricedFinalBill(double finalBill) {
             );
         }
 
-        status = "PENDING";
+        status = STATUS_PENDING;
 
 
         	notifyObservers("Order status changed to PENDING");
@@ -447,7 +450,7 @@ public void setPricedFinalBill(double finalBill) {
      */
     public void confirmOrder() {
 
-        if (!"PENDING".equals(status)) {
+        if (!STATUS_PENDING.equals(status)) {
             throw new IllegalStateException(
                     "Only pending orders can be confirmed"
             );
@@ -490,7 +493,7 @@ public void setPricedFinalBill(double finalBill) {
      */
     public void cancelOrder() {
 
-        if (!"PENDING".equals(status)) {
+        if (!STATUS_PENDING.equals(status)) {
             throw new IllegalStateException(
                     "Only pending orders can be cancelled"
             );
