@@ -18,14 +18,12 @@ public class FastestDriverStrategy implements DriverSelectionStrategy {
 
         for (Driver driver : drivers) {
 
-            if (driver != null && driver.isAvailable()) {
+            if (driver != null && driver.isAvailable()
+                    && (fastestDriver == null
+                    || driver.getEstimatedArrivalMinutes()
+                    < fastestDriver.getEstimatedArrivalMinutes())) {
 
-                if (fastestDriver == null ||
-                        driver.getEstimatedArrivalMinutes()
-                        < fastestDriver.getEstimatedArrivalMinutes()) {
-
-                    fastestDriver = driver;
-                }
+                fastestDriver = driver;
             }
         }
 
