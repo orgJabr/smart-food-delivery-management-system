@@ -36,39 +36,12 @@ public class DriverAssignmentService {
                     "Driver list cannot be null");
         }
 
+        int totalQuantity = calculateTotalQuantity(order);
+
         List<Driver> eligibleDrivers = new ArrayList<>();
 
-        int totalQuantity = 0;
-
-        for (OrderItem item : order.getItems()) {
-            totalQuantity += item.getQuantity();
-        }
-
         for (Driver driver : drivers) {
-
-            if (driver == null || !driver.isAvailable()) {
-                continue;
-            }
-
-            boolean eligible = true;
-
-            double distance = order.getDeliveryDistance();
-
-            if (distance > 0
-                    && !driver.canDeliverDistance(distance)) {
-                eligible = false;
-            }
-
-            if (driver instanceof CarDriver && totalQuantity > 0) {
-
-                CarDriver car = (CarDriver) driver;
-
-                if (!car.canHandleOrderQuantity(totalQuantity)) {
-                    eligible = false;
-                }
-            }
-
-            if (eligible) {
+            if (isEligible(driver, order, totalQuantity)) {
                 eligibleDrivers.add(driver);
             }
         }
@@ -84,5 +57,37 @@ public class DriverAssignmentService {
         order.assignDriver(selectedDriver);
 
         return selectedDriver;
+    }
+
+    private int calculateTotalQuantity(Order order) {
+
+        int totalQuantity = 0;
+
+        for (OrderItem item : order.getItems()) {
+            totalQuantity += item.getQuantity();
+        }
+
+        return totalQuantity;
+    }
+
+    private boolean isEligible(Driver driver, Order order,
+            int totalQuantity) {
+
+        if (driver == null || !driver.isAvailable()) {
+            return false;
+        }
+
+        double distance = order.getDeliveryDistance();
+
+        if (distance > 0 && !driver.canDeliverDistance(distance)) {
+            return false;
+        }
+
+        if (driver instanceof CarDriver && totalQuantity > 0) {
+            return ((CarDriver) driver)
+                    .canHandleOrderQuantity(totalQuantity);
+        }
+
+        return true;
     }
 }
